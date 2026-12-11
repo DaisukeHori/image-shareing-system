@@ -341,7 +341,7 @@ describe('管理機能結合テスト', () => {
   describe('シナリオ6: 認可チェック', () => {
     it('管理者のみ管理画面にアクセス可能', () => {
       const adminUser = { role: 'admin' as const };
-      const normalUser = { role: 'user' as const };
+      const normalUser: { role: 'user' | 'admin' } = { role: 'user' };
 
       const adminCanAccess = adminUser.role === 'admin';
       const userCanAccess = normalUser.role === 'admin';
@@ -351,7 +351,7 @@ describe('管理機能結合テスト', () => {
     });
 
     it('一般ユーザーは管理APIにアクセスできない', () => {
-      const normalUser = { role: 'user' as const };
+      const normalUser: { role: 'user' | 'admin' } = { role: 'user' };
 
       const canAccessAdminAPI = normalUser.role === 'admin';
       expect(canAccessAdminAPI).toBe(false);
@@ -447,3 +447,5 @@ describe('管理機能結合テスト', () => {
     });
   });
 });
+
+export {};

@@ -405,7 +405,7 @@ describe('エンドツーエンドシナリオテスト', () => {
 
     it('Step 3: 却下された申請からはダウンロードできない', () => {
       const rejectedRequest = {
-        status: 'rejected' as const,
+        status: 'rejected' as 'pending' | 'approved' | 'rejected',
       };
 
       const canDownload = rejectedRequest.status === 'approved';

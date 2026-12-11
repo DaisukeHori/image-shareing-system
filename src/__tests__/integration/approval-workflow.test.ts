@@ -167,7 +167,7 @@ describe('承認ワークフロー結合テスト', () => {
 
     it('却下された申請からはダウンロードできない', () => {
       const rejectedRequest = {
-        status: 'rejected' as const,
+        status: 'rejected' as 'pending' | 'approved' | 'rejected',
       };
 
       const canDownload = rejectedRequest.status === 'approved';
@@ -322,3 +322,5 @@ describe('承認ワークフロー結合テスト', () => {
     });
   });
 });
+
+export {};

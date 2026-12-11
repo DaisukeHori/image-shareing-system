@@ -254,7 +254,7 @@ describe('ダウンロードフロー結合テスト', () => {
 
     it('未承認の申請からはダウンロードできない', () => {
       const pendingRequest = {
-        status: 'pending' as const,
+        status: 'pending' as 'pending' | 'approved' | 'rejected',
       };
 
       const canDownload = pendingRequest.status === 'approved';
@@ -263,7 +263,7 @@ describe('ダウンロードフロー結合テスト', () => {
 
     it('却下された申請からはダウンロードできない', () => {
       const rejectedRequest = {
-        status: 'rejected' as const,
+        status: 'rejected' as 'pending' | 'approved' | 'rejected',
       };
 
       const canDownload = rejectedRequest.status === 'approved';
